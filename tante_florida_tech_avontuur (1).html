@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tante Florida – Tech-avontuur</title>
+<style>
+:root{--ink:#27243b;--pink:#ff6fae;--yellow:#ffd66b;--mint:#9ce7d2;--blue:#8dc9ff;--paper:#fffaf1;--purple:#8d7be8}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#fff1f6,#eff8ff);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 18px;font-weight:800;background:var(--ink);color:white;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+header{padding:24px 18px 8px;text-align:center} h1{font-size:clamp(2rem,7vw,3.8rem);margin:0;color:#624fc2} header p{margin:8px auto;max-width:680px}
+main{max-width:920px;margin:auto;padding:16px}
+.panel{background:#ffffffd9;border:3px solid white;border-radius:28px;padding:clamp(16px,4vw,30px);box-shadow:0 12px 35px #493b6617}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.progress{height:12px;background:#eee8fa;border-radius:99px;overflow:hidden;flex:1;min-width:120px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));width:0;transition:width .3s}
+.leveltag{font-weight:900;color:#6552bf}.story{font-size:1.12rem;line-height:1.55;background:#fff4d9;border-radius:18px;padding:16px;margin:14px 0 20px}
+h2{margin:4px 0 8px;font-size:clamp(1.45rem,4vw,2rem)} .muted{color:#69657a}
+.gamearea{background:#f5f2ff;border-radius:22px;padding:18px;min-height:260px;display:grid;place-items:center}
+.row{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}.plug{width:100px;height:120px;border-radius:20px;background:white;border:3px solid #ddd;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;font-size:2rem;font-weight:900;box-shadow:0 5px 0 #ddd}
+.plug small{font-size:.8rem}.socket{width:120px;height:140px;border:4px dashed #aaa;border-radius:22px;background:#fff;display:grid;place-items:center;gap:4px;font-weight:900}
+.socket .holes{font-size:2rem;letter-spacing:7px}.socket.over{border-color:var(--purple);background:#eeeaff}
+.color-dot{width:24px;height:24px;border-radius:50%;display:inline-block;border:2px solid #333}.red{background:#ff6262}.blue{background:#65b8ff}.yellow{background:#ffd43b}.green{background:#6bd6a3}
+.cabinet{display:grid;grid-template-columns:repeat(3,minmax(80px,1fr));gap:12px;width:min(100%,520px);background:#dedbe7;padding:18px;border:7px solid #b6b1c3;border-radius:18px}
+.switch{background:#f8f7fb;color:var(--ink);border:2px solid #aaa;border-radius:12px;padding:12px 6px;min-height:90px}
+.toggle{display:block;width:24px;height:42px;background:#777;border-radius:8px;margin:8px auto 0;position:relative}.toggle:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:5px;background:white;transition:.15s}.switch.on .toggle{background:#75c9a9}.switch.on .toggle:after{top:21px}
+.answers{display:grid;gap:12px;width:min(100%,650px)}.answer{background:white;color:var(--ink);border:3px solid #e5e0f2;text-align:left;padding:16px;border-radius:18px}.answer:hover{border-color:var(--purple)}
+.bomb{font-size:5rem;animation:pulse 1s infinite alternate}.wires{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}.wire{height:115px;width:18px;border-radius:99px;position:relative;cursor:pointer;touch-action:manipulation;border:2px solid #333}.wire:after{content:"";position:absolute;bottom:-18px;left:-12px;width:38px;height:22px;border:3px solid #555;border-radius:5px;background:#ddd}.wire.yellow{background:#ffd43b}.wire.red{background:#ff6262}.wire.blue{background:#65b8ff}
+.oven{width:min(100%,420px);background:#454451;border:10px solid #282733;border-radius:20px;padding:14px;color:white;text-align:center}.ovenwindow{height:145px;background:linear-gradient(#3a2932,#8a4f3d);border:8px solid #171720;border-radius:12px;display:grid;place-items:center;font-size:3rem}.display{font-family:monospace;background:#181820;color:#ff8b73;padding:8px;margin:10px auto;width:110px;border-radius:8px}
+.feedback{position:absolute;z-index:20;inset:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;padding:24px;border:3px solid white;border-radius:24px;text-align:center;font-weight:900;font-size:1.12rem;box-shadow:0 12px 40px #27243b55;animation:pop-in .22s ease-out}.good{background:#dff8ed}.bad{background:#ffe0e8}.bigemoji{font-size:4rem;display:block;animation:bounce .6s infinite alternate}.panel{position:relative}.florida-avatar{font-size:5rem;animation:bounce 1.1s infinite alternate}.bomb-assembly{position:relative;width:170px;height:190px;margin:0 auto 12px}.bomb-body{position:absolute;left:28px;top:44px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#555 0,#202027 35%,#08080c 78%);border:4px solid #050509;box-shadow:inset -10px -12px 18px #0009,0 8px 0 #aaa}.fuse{position:absolute;z-index:2;left:91px;top:12px;width:9px;height:42px;border-radius:8px;background:linear-gradient(90deg,#d4b68a,#fff0c4,#8e6d45);transform:rotate(28deg);transform-origin:bottom}.fuse:after{content:"✨";position:absolute;top:-20px;left:-9px;font-size:1.1rem;animation:pulse .5s infinite alternate}.bomb-leads{position:absolute;z-index:3;left:42px;top:145px;display:flex;gap:12px}.lead{display:block;width:12px;height:44px;border:2px solid #333;border-radius:8px}.lead.red{background:#ff6262}.lead.yellow{background:#ffd43b}.lead.blue{background:#65b8ff}@keyframes pop-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}.hint{font-size:.92rem;color:#686278;text-align:center;margin-top:12px}
+@keyframes pulse{to{transform:scale(1.08)}}@keyframes bounce{to{transform:translateY(-9px) rotate(4deg)}}
+@media(max-width:480px){.cabinet{gap:7px;padding:10px}.switch{font-size:.85rem}.plug{width:82px;height:105px}.socket{width:100px;height:120px}}
+</style>
+</head>
+<body>
+<header><h1>✨ Tante Florida ✨</h1><p>Het grote tech-avontuur — Tante Florida gaat zelf de technische uitdagingen aan!</p></header>
+<main><section class="panel">
+ <div class="topline"><span class="leveltag" id="levelLabel">Level 1 van 5</span><div class="progress"><span id="progress"></span></div><span id="score">⭐ 0</span></div>
+ <div id="game"></div>
+</section><p class="hint">Tip: speel met je vinger op een touchscreen of met muis en toetsenbord. Alles in dit spel is fictief en cartoonesk.</p></main>
+<script>
+const game=document.getElementById('game'), label=document.getElementById('levelLabel'), progress=document.getElementById('progress'), scoreEl=document.getElementById('score');
+let level=0,score=0,wrongCount=0,dragged=null;
+const stories=[
+["Level 1 · De Wii moet aan!","Mayke wil weer eens ouderwets gaan wiien, maar weet niet welke stekkers in welk stopcontact moeten om de Wii aan de praat te krijgen."],
+["Level 2 · De stoppenkast","Dagmar wil 's nachts haar telefoon opladen naast haar bed. Jij ruikt de brandgeur al, dus besluit voor de zekerheid de stroom in Dagmars kamer uit te zetten. Maar welke schakelaar moet je hebben?"],
+["Level 3 · Waar is de wifi?","Je bent al uren aan het bellen met Barbera, maar ineens loopt Barbera vast. Je ziet het al: geen wifi meer. Wat doe je?"],
+["Level 4 · De tikkende verrassing","Tijdens het stofzuigen vind je ineens een tikkende bom onder je bank, heel herkenbaar. Je moet de bom onschadelijk maken, maar welke draad moet je doorknippen?"],
+["Level 5 · Koude stoofperen","Oh nee, daar is hij dan: de oven. Hij wordt maar niet warm, maar als dit zo blijft worden de stoofperen van Jaspert nooit warm. Wat doe je?"]
+];
+function shell(){label.textContent=`Level ${level+1} van 5`;progress.style.width=`${level/5*100}%`;scoreEl.textContent=`⭐ ${score}`;}
+function story(){return `<div class="story">${stories[level][1]}</div>`}
+function start(){shell();game.innerHTML=`<h2>Welkom bij Tante Florida!</h2><p>Tante Florida speelt vijf levels en laat zien dat ze de techniek steeds beter onder controle krijgt.</p><div class="gamearea"><div style="text-align:center"><div class="florida-avatar" aria-label="Tante Florida, ongeveer 50 jaar">👩🏻‍🦳🔧</div><strong>Florida, ben je klaar voor het avontuur?</strong></div></div><div class="actions"><button onclick="renderLevel()">Start het spel →</button></div>`}
+function renderLevel(){shell();if(level===0)level1();if(level===1)level2();if(level===2)level3();if(level===3)level4();if(level===4)level5();}
+function level1(){game.innerHTML=`<h2>${stories[0][0]}</h2>${story()}<p><b>Sleep de gekleurde stekkers naar het stopcontact met dezelfde kleur.</b></p><div class="gamearea"><div class="row" id="plugs">${['red','blue','yellow'].map(c=>`<div class="plug" draggable="true" data-color="${c}" role="button" tabindex="0" aria-label="${c} stekker"><span class="color-dot ${c}"></span><small>${c==='red'?'ROOD':c==='blue'?'BLAUW':'GEEL'}</small></div>`).join('')}</div><div class="row">${['yellow','red','blue'].map(c=>`<div class="socket" data-target="${c}" tabindex="0"><span class="holes">••</span><span>${c==='red'?'ROOD':c==='blue'?'BLAUW':'GEEL'}</span></div>`).join('')}</div></div><p class="hint">Tik eerst een stekker aan en daarna het passende stopcontact, of sleep de stekker ernaartoe.</p><div id="placed" class="hint">Nog 3 stekkers te plaatsen.</div>`;
+let selected=null,done=new Set();
+document.querySelectorAll('.plug').forEach(p=>{p.addEventListener('dragstart',()=>dragged=p);p.addEventListener('click',()=>{selected=p;document.querySelectorAll('.plug').forEach(x=>x.style.outline='');p.style.outline='4px solid #8d7be8'});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){selected=p;p.click()}})});
+document.querySelectorAll('.socket').forEach(s=>{s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over')});s.addEventListener('dragleave',()=>s.classList.remove('over'));s.addEventListener('drop',e=>{e.preventDefault();s.classList.remove('over');place(dragged,s)});s.addEventListener('click',()=>{if(selected)place(selected,s)});s.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&selected)place(selected,s)})});
+function place(p,s){if(!p||done.has(p.dataset.color)||s.dataset.target!==p.dataset.color){wrong('house');return}done.add(p.dataset.color);p.remove();s.innerHTML='🔌<br>Goed!';s.style.border='4px solid #69c9a3';document.getElementById('placed').textContent=`Nog ${3-done.size} stekkers te plaatsen.`;if(done.size===3)success();}
+}
+function level2(){game.innerHTML=`<h2>${stories[1][0]}</h2>${story()}<p><b>Tik de schakelaar van Dagmars kamer aan.</b></p><div class="gamearea"><div style="width:100%;text-align:center"><div class="cabinet">${['Keuken','Woonkamer','Dagmars kamer','Badkamer','Zolder','Slaapkamer'].map((n,i)=>`<button class="switch" onclick="switchPick(${i})">${n}<span class="toggle"></span></button>`).join('')}</div><p class="muted">Fictieve oefen-stoppenkast · kies één groep</p></div></div><div id="switchResult"></div>`}
+function switchPick(i){if(i===2){document.querySelectorAll('.switch')[i].classList.add('on');success()}else wrong('woman')}
+function level3(){game.innerHTML=`<h2>${stories[2][0]}</h2>${story()}<div class="gamearea"><div style="text-align:center;font-size:4rem">📶📱</div><div class="answers"><button class="answer" onclick="wrong('woman')">Je belt naar Tamara voor hulp op WhatsApp-bellen, maar het werkt niet: geen wifi.</button><button class="answer" onclick="wrong('oven')">Je slurpt je hele abonnement leeg door met Barbera verder te bellen op 5G.</button><button class="answer" onclick="success()">Je controleert de verbinding, selecteert opnieuw je wifi-netwerk en maakt opnieuw verbinding.</button></div></div>`}
+function level4(){game.innerHTML=`<h2>${stories[3][0]}</h2>${story()}<div class="gamearea"><div style="text-align:center"><div class="bomb-assembly" aria-label="Zwarte cartoonbom met lont en drie gekleurde kabels"><div class="fuse"></div><div class="bomb-body"></div><div class="bomb-leads"><i class="lead red"></i><i class="lead yellow"></i><i class="lead blue"></i></div></div><p><b>Welke kleur kies je?</b></p><p class="muted">Dit is een volledig fictieve tekenfilm-puzzel, geen echte bom of veiligheidsinstructie.</p><div class="wires"><button class="wire red" aria-label="Rode draad" onclick="wrong('house')"></button><button class="wire yellow" aria-label="Gele draad" onclick="success()"></button><button class="wire blue" aria-label="Blauwe draad" onclick="wrong('woman')"></button></div><div>Rood　 Geel　 Blauw</div></div></div>`}
+function level5(){game.innerHTML=`<h2>${stories[4][0]}</h2>${story()}<div class="gamearea"><div style="width:100%;display:grid;place-items:center;gap:14px"><div class="oven"><div class="display">30°C</div><div class="ovenwindow">🍐🍐🍐</div><p>STOOFPEREN-MODUS</p></div><div class="answers"><button class="answer" onclick="wrong('oven')">Je laat het Aram oplossen, die even daarvoor met z'n grote mond weer een 'leuke' grap maakte over de kapotte oven.</button><button class="answer" onclick="wrong('woman')">Je wordt boos en begint iedereen uit te schelden.</button><button class="answer" onclick="success()">Je accepteert dat je nou eenmaal niet álles van techniek kan weten en beseft dat iedereen ook kan genieten van koude stoofperen.</button></div></div></div>`}
+function wrong(type){
+ wrongCount++;
+ let messages={
+  house:["Ach, jammer! Je hebt je huis laten ontploffen, de volgende keer beter!","🏠💥🔥"],
+  woman:["Ohnee, je hebt Tamara onder stroom gezet, volgende keer beter","👩⚡😵"],
+  oven:["Daar heb je toch iets verkeerd geraakt, zo gaat de oven het nooit doen","🍐🔥🍽️"]
+ };
+ let item=messages[type]||messages.house;
+ game.insertAdjacentHTML('afterbegin',`<div class="feedback bad"><span class="bigemoji">${item[1]}</span>${item[0]}<div class="actions"><button onclick="renderLevel()">Opnieuw proberen</button><button onclick="nextLevel()">Toch verder →</button></div></div>`);
+ document.querySelectorAll('#game button').forEach(b=>{if(!b.closest('.feedback'))b.disabled=true});
+}
+function success(){
+ score++;
+ shell();
+ game.insertAdjacentHTML('afterbegin',`<div class="feedback good"><span class="bigemoji">🎉✨</span>Gefeliciteerd Florida, je krijgt de techniek steeds beter onder controle!<div class="actions"><button onclick="nextLevel()">${level===4?'Verder naar resultaat →':'Verder naar volgend level →'}</button></div></div>`);
+ document.querySelectorAll('#game button').forEach(b=>{if(!b.closest('.feedback'))b.disabled=true});
+}
+function nextLevel(){level++;if(level<5)renderLevel();else{progress.style.width='100%';game.innerHTML=`<h2>🏆 Je hebt Tante Florida gered!</h2><div class="gamearea"><div style="text-align:center"><div style="font-size:5rem">🎓👩🏻‍🦳🌟</div><h2>Alle levels gehaald!</h2><p>Je scoorde ${score} van de 5 sterren.</p><p>Techniek? Dat heb jij in de vingers!</p></div></div><div class="actions"><button onclick="level=0;score=0;wrongCount=0;start()">Speel opnieuw</button></div>`;shell()}}
+start();
+</script>
+</body></html>
